@@ -1,4 +1,4 @@
-# OUROBOROS
+# 05 · Hazard Stack
 Escalating-Queue Stack
 
 ## Run

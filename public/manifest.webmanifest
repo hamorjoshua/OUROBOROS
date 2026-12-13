@@ -1,12 +1,12 @@
 {
-  "name": "Escalating-Queue Stack",
-  "short_name": "OUROBOROS",
+  "name": "05 \u00b7 Hazard Stack",
+  "short_name": "Hazard Stack",
   "description": "Reach 12 Meter P, neutralize every hazard, or survive eight loops.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#151a1c",
-  "theme_color": "#151a1c",
+  "background_color": "#f6f3e9",
+  "theme_color": "#f6f3e9",
   "icons": [
     {
       "src": "./icon-192.png",
