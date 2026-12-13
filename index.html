@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151a1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>OUROBOROS · Escalating-Queue Stack</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"></head>
+<body><main><header><span>Permutation 05 / 10</span><button id="rules">Rules</button></header><h1 id="name"></h1><h2 id="title"></h2><p id="goal"></p><section id="stats" aria-label="Run counters"></section><section id="board" aria-label="Board"></section><div id="summary"></div><section class="tray"><div class="row"><span class="label" id="phase"></span><button id="inspect" class="link">Inspect state</button></div><div id="fields"></div><div class="row"><span id="forecast" aria-live="polite"></span><button id="diff" class="link">Preview</button></div><footer><button id="reset">Restart</button><button id="commit">Commit</button></footer></section><small id="save"></small></main><aside id="game-update" hidden><button>Load update</button></aside><dialog id="modal"><div class="row"><h2 id="dialog-title"></h2><button id="close">Close</button></div><pre id="details"></pre></dialog><script type="text/plain" id="rule-text">Pick a window card to store, upgrade, suppress or pass. When paying, choose the buffer subset. A and B are resource types. Passing a live hazard increases its state or triggers a scar at state 3.
+
+Permutation 5 — The Escalating-Queue Stack (Code Name:
+OUROBOROS)
+
+Exact Deck Composition & Initial Setup (16 Cards)
+Initial Stack Order (0–15): [E01, E07, H01, E02, E03, H02, E08, E04, H03, E09, E05, H04,
+E10, E06, H05, LOOP]   .
+Roster: E01–E06 (Type-A Engines, State 0); E07–E10 (Type-B Engines, State 0); H01–H05 (Hazards,
+State 1); LOOP .
+Global State: loop = 1 (max 8); scars = 0 (Defeat at 4); meterP = 0 (Win at 12); buffer = []
+(cap 4).
+Engine Card State Table (E01–E10)
+State               Store Yield (Own        Upgrade Cost to Next       Meter-P on            Store
+Type)                                              Entering              Legal?
+State 0             1 (A or B)              2 Resources (any mix)      0                     Yes
+State 1             2 (A or B)              2 Type-A + 1 Type-B        0                     Yes
+State 2             2 (A or B)              2 Type-A + 2 Type-B        +1 Meter-P            Yes
+State 3             N/A                     Cannot Upgrade             +2 Meter-P (3         No (Pass
+(Maxed)                                                                total)                only)
+Hazard Card State Table (H01–H05)
+State                   Suppress Cost (-1 State)      Effect When Passed               Meter-P Bonus
+State 0 (Neutral)       Cannot Suppress               Stays State 0 (dormant)          +1 on entering
+State 0
+State 1 (Seeded)        1 Resource (any) → State 0 Rotates to State 2                  0
+State 2                 1 Type-A + 1 Type-B → State Rotates to State 3                 0
+(Escalating)            1
+State 3                 3 Resources (any) → State 2 DETONATE: scars += 1 ;             0
+(Detonating)                                        reset to State 2
+Deterministic Micro-Turn Algorithm
+1. Loop Check: Auto-trigger LOOP if at stack[0] (if loop > 8 → VICTORY).
+2. Select 1 Card in [stack[0], stack[1]] & 1 Action: On Engine: STORE (state ≤ 2, buffer < 4),
+UPGRADE (pay cost from Buffer, state += 1, add Meter-P), or PASS . On Hazard: SUPPRESS (pay cost,
+state -= 1, +1 Meter-P if now State 0) or PASS (escalate +1 or Detonate at State 3). Non-Store actions
+move card to end of stack[] .
+3. Win/Loss Check: scars ≥ 4 → DEFEAT; meterP ≥ 12 OR all 5 Hazards at State 0 → VICTORY.
+
+Shared Cyclic-Stack Engine Rules (Applies to P5, P6, and P7)
+Two-Array Model: Maintain stack[] (ordered queue; index 0 = Slot 1, index 1 = Slot 2) and buffer[]
+(max length = activeBufferCap , default 4). Store removes the card from stack[] and appends it to
+buffer[] . Spend/Flush/Wipe removes the card from buffer[] and appends it upright to the end of
+stack[]   .
+Loop Card Auto-Trigger: LOOP is never selectable. Whenever stack[0] == LOOP , immediately run:
+loop += 1   ; if loop > maxLoops evaluate end-of-run Win/Loss; else move LOOP to end of stack[] .
+If stack[1] == LOOP , only stack[0] is targetable.
+Overpayment / No-Change Rule: Spent Buffer card yields must sum to ≥ Cost; excess value is lost. UI
+may offer Auto-Select picking minimal sum ≥ Cost (lowest Card ID tie-break).
+Queue Integrity: stack[] is never shuffled after initial setup. Every non-Store action moves the acted-
+on card to the end of stack[] .</script><script type="module" src="./src/ui.js"></script><script type="module" src="./src/pwa.js"></script></body></html>
